@@ -1,0 +1,156 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[StoreP_Load_Meta_Table]"
+        },
+        "connectionSettings": {
+          "name": "291a7e38_8c66_41a1_8aac_72bd46f63fca",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "artifactId": "@pipeline().libraryVariables.Pipeline_Variables_WH_ID",
+              "endpoint": "@pipeline().libraryVariables.Pipeline_Variables_WH_CON_STR",
+              "workspaceId": "@pipeline().libraryVariables.Pipeline_Variables_WorkspaceID"
+            },
+            "externalReferences": {
+              "connection": "@pipeline().libraryVariables.Pipeline_Variables_WH_CON_ID"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "MetaTable",
+        "dependsOn": []
+      },
+      {
+        "type": "ExecutePipeline",
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "0abd8663-9a0a-4a0a-924b-47a17d9dfe57",
+            "type": "PipelineReference"
+          },
+          "parameters": {},
+          "waitOnCompletion": true
+        },
+        "policy": {
+          "secureInput": false
+        },
+        "name": "Shopify Pipeline",
+        "dependsOn": [
+          {
+            "activity": "MetaTable",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ExecutePipeline",
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "6ec29678-5bf8-b669-4641-2b53c9f8e1a1",
+            "type": "PipelineReference"
+          },
+          "parameters": {},
+          "waitOnCompletion": true
+        },
+        "policy": {
+          "secureInput": false
+        },
+        "name": "Salesforce Pipeline",
+        "dependsOn": [
+          {
+            "activity": "MetaTable",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ExecutePipeline",
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "a4c7e912-3b85-4f2d-9a6e-0c1d8f3b5e72",
+            "type": "PipelineReference"
+          },
+          "parameters": {},
+          "waitOnCompletion": true
+        },
+        "policy": {
+          "secureInput": false
+        },
+        "name": "BronzeToSilver Pipeline",
+        "dependsOn": [
+          {
+            "activity": "Shopify Pipeline",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          },
+          {
+            "activity": "Salesforce Pipeline",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ExecutePipeline",
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "0b102924-afc6-8f11-45ef-1e09b7cecf56",
+            "type": "PipelineReference"
+          },
+          "parameters": {},
+          "waitOnCompletion": true
+        },
+        "policy": {
+          "secureInput": false
+        },
+        "name": "SilverToGold Pipeline",
+        "dependsOn": [
+          {
+            "activity": "BronzeToSilver Pipeline",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      }
+    ],
+    "libraryVariables": {
+      "Pipeline_Variables_WorkspaceID": {
+        "type": "String",
+        "variableName": "WorkspaceID",
+        "libraryName": "Pipeline_Variables"
+      },
+      "Pipeline_Variables_WH_CON_ID": {
+        "type": "String",
+        "variableName": "WH_CON_ID",
+        "libraryName": "Pipeline_Variables"
+      },
+      "Pipeline_Variables_WH_CON_STR": {
+        "type": "String",
+        "variableName": "WH_CON_STR",
+        "libraryName": "Pipeline_Variables"
+      },
+      "Pipeline_Variables_WH_ID": {
+        "type": "String",
+        "variableName": "WH_ID",
+        "libraryName": "Pipeline_Variables"
+      }
+    }
+  }
+}

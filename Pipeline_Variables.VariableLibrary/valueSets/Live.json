@@ -1,0 +1,34 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/valueSet/1.0.0/schema.json",
+  "name": "Live",
+  "variableOverrides": [
+    {
+      "name": "WorkspaceID",
+      "value": "cf5dd5fc-b01d-4f8c-b0c9-f2a142af76c8"
+    },
+    {
+      "name": "WH_CON_STR",
+      "value": "n5b2xziiw3lufm22ybkiodi4ne-7tkv3ty5wcge7mgj6kqufl3wza.datawarehouse.fabric.microsoft.com"
+    },
+    {
+      "name": "WH_ID",
+      "value": "4f37ad6d-6b14-416b-855d-9767d976b972"
+    },
+    {
+      "name": "LH_CON_ID",
+      "value": "53414734-7a56-4904-bc24-12cb8c17bbaf"
+    },
+    {
+      "name": "LH_ID",
+      "value": "71e1486e-2907-4733-9d7c-1205039db584?"
+    },
+    {
+      "name": "WH_CON_ID",
+      "value": "270a839f-94db-43ac-8019-030160d0e6ee"
+    },
+    {
+      "name": "Salesforce_CON_ID",
+      "value": "11209286-4c24-4678-9229-a2da7fe079c8"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "55c239b0e8a017a937eb",
+  "position": {
+    "x": 682.88659793814429,
+    "y": 40.206185567010309,
+    "z": 1,
+    "height": 565.360824742268,
+    "width": 596.90721649484533
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DateTable"
+                    }
+                  },
+                  "Property": "Month_Year"
+                }
+              },
+              "queryRef": "DateTable.Month_Year",
+              "nativeQueryRef": "Month_Year"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "NetSales (Legacy)"
+                }
+              },
+              "queryRef": "_Measures.NetSales (Legacy)",
+              "nativeQueryRef": "NetSales (Legacy)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "NetSales (New)"
+                }
+              },
+              "queryRef": "_Measures.NetSales (New)",
+              "nativeQueryRef": "NetSales (New)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "NetSales Variance %"
+                }
+              },
+              "queryRef": "_Measures.NetSales Variance %",
+              "nativeQueryRef": "NetSales Variance %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DateTable"
+                  }
+                },
+                "Property": "Month_Year"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

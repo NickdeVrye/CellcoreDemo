@@ -1,0 +1,192 @@
+table DateTable
+	lineageTag: 2de91fee-fca6-41d4-bf14-a22533a3da8d
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6009e7ba-bda3-4fb9-b966-f569ee53c7eb
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3185f6c6-4166-4d51-96dd-341e75b83d56
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: bc3ea83f-736d-4147-a64c-9c1132a18d92
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Number
+		dataType: int64
+		formatString: 0
+		lineageTag: a4885896-6391-437f-84ef-867cfb2d51f8
+		summarizeBy: sum
+		sourceColumn: Month_Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Name
+		dataType: string
+		lineageTag: 53166ad3-52aa-4804-9aec-d0756c5a334f
+		summarizeBy: none
+		sourceColumn: Month_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: c2b0fbe7-a583-4d2f-a3ca-8e2778769827
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day_Name
+		dataType: string
+		lineageTag: 4bf1db85-57cf-4663-9725-98b35c22a9d5
+		summarizeBy: none
+		sourceColumn: Day_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_Number
+		dataType: int64
+		formatString: 0
+		lineageTag: 7122045e-39b3-408f-abce-d73e2d076fa3
+		summarizeBy: sum
+		sourceColumn: Week_Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5ffbf9b5-2ae0-4212-ada9-fa72918d837e
+		summarizeBy: none
+		sourceColumn: Is_Weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Weekday
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 39a0b43d-7b82-4d86-9520-0d68f1b89778
+		summarizeBy: none
+		sourceColumn: Is_Weekday
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekStart_Sun
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1c789eb9-5a33-4753-9e6f-7913c8cc787d
+		summarizeBy: none
+		sourceColumn: WeekStart_Sun
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column WeekEnd_Sat
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b5b7cd52-3cd7-4bc2-a653-a1f2480f7965
+		summarizeBy: none
+		sourceColumn: WeekEnd_Sat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column YearWeek_Sun
+		dataType: int64
+		formatString: 0
+		lineageTag: 63e8c415-21fd-4b8c-8526-768ae0bafe86
+		summarizeBy: sum
+		sourceColumn: YearWeek_Sun
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_Label
+		dataType: string
+		lineageTag: bb28971b-0aa7-4a3b-aec7-130c6528dda9
+		summarizeBy: none
+		sourceColumn: Week_Label
+
+		annotation SummarizationSetBy = Automatic
+
+	column Q_Year
+		dataType: string
+		lineageTag: 617f53da-58e2-47e8-aa90-4a0afc54c08c
+		summarizeBy: none
+		sourceColumn: Q_Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Year
+		dataType: string
+		lineageTag: 552e1a7b-021e-4719-a2b4-06298490e43a
+		summarizeBy: none
+		sourceColumn: Month_Year
+		sortByColumn: Month_Year_Num
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Year_Num
+		dataType: int64
+		formatString: 0
+		lineageTag: 6676fc75-b2f2-41e1-b08a-4e14f0e35bf5
+		summarizeBy: sum
+		sourceColumn: Month_Year_Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Q_Year_Sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 479923d0-e55b-47e9-9494-f07d429591fe
+		summarizeBy: sum
+		sourceColumn: Q_Year_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter_Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 6de9c343-7e6b-45d1-82f9-42af9a7e7b2e
+		summarizeBy: sum
+		sourceColumn: Quarter_Index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DateTable = m
+		mode: import
+		source =
+				let
+				    Source  = Sql.Databases("n5b2xziiw3lufm22ybkiodi4ne-agdr42h2qq2ezpv4kpi2dym26y.datawarehouse.fabric.microsoft.com"),
+				    Legacy_Lakehouse = Source{[Name="lh_core_gold"]}[Data],
+				    dbo_orders_sandbox = Legacy_Lakehouse{[Schema="dbo",Item="date_table"]}[Data]
+				in
+				    dbo_orders_sandbox
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,21 @@
+model Model
+	culture: en-ZA
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-ZA
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["Orders_New","Orders_Legacy","_Measures","DateTable"]
+
+ref table Orders_New
+ref table Orders_Legacy
+ref table _Measures
+ref table DateTable
+
+ref cultureInfo en-ZA
+

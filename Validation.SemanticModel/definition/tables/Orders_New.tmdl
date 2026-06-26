@@ -1,0 +1,380 @@
+table Orders_New
+	lineageTag: c1000001-0000-0000-0000-000000000001
+
+	column OrderId
+		dataType: string
+		lineageTag: c1000001-0000-0000-0000-000000000002
+		summarizeBy: none
+		sourceColumn: OrderId
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerId
+		dataType: string
+		lineageTag: c1000001-0000-0000-0000-000000000003
+		summarizeBy: none
+		sourceColumn: CustomerId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		dataType: string
+		lineageTag: c1000001-0000-0000-0000-000000000004
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateOnly
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c1000001-0000-0000-0000-000000000005
+		summarizeBy: none
+		sourceColumn: DateOnly
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column YearMonth
+		dataType: string
+		lineageTag: c1000001-0000-0000-0000-000000000006
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessSegment
+		dataType: string
+		lineageTag: c1000001-0000-0000-0000-000000000007
+		summarizeBy: none
+		sourceColumn: BusinessSegment
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderClassification
+		dataType: string
+		lineageTag: c1000001-0000-0000-0000-000000000008
+		summarizeBy: none
+		sourceColumn: OrderClassification
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinancialStatus
+		dataType: string
+		lineageTag: c1000001-0000-0000-0000-000000000009
+		summarizeBy: none
+		sourceColumn: FinancialStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column FulfillmentStatus
+		dataType: string
+		lineageTag: c1000001-0000-0000-0000-000000000010
+		summarizeBy: none
+		sourceColumn: FulfillmentStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column GrossSales
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c1000001-0000-0000-0000-000000000011
+		summarizeBy: sum
+		sourceColumn: GrossSales
+
+		annotation SummarizationSetBy = Automatic
+
+	column NetSales
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c1000001-0000-0000-0000-000000000012
+		summarizeBy: sum
+		sourceColumn: NetSales
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalDiscount
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c1000001-0000-0000-0000-000000000013
+		summarizeBy: sum
+		sourceColumn: TotalDiscount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalItemDiscount
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c1000001-0000-0000-0000-000000000014
+		summarizeBy: sum
+		sourceColumn: TotalItemDiscount
+
+		annotation SummarizationSetBy = Automatic
+
+	column CartDiscount
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c1000001-0000-0000-0000-000000000015
+		summarizeBy: sum
+		sourceColumn: CartDiscount
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShippingDiscount
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c1000001-0000-0000-0000-000000000016
+		summarizeBy: sum
+		sourceColumn: ShippingDiscount
+
+		annotation SummarizationSetBy = Automatic
+
+	column RefundAmount
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c1000001-0000-0000-0000-000000000017
+		summarizeBy: sum
+		sourceColumn: RefundAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tax
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c1000001-0000-0000-0000-000000000018
+		summarizeBy: sum
+		sourceColumn: Tax
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShippingPrice
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c1000001-0000-0000-0000-000000000019
+		summarizeBy: sum
+		sourceColumn: ShippingPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column GiftCard
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c1000001-0000-0000-0000-000000000020
+		summarizeBy: sum
+		sourceColumn: GiftCard
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatientDirectCode
+		dataType: string
+		lineageTag: c1000001-0000-0000-0000-000000000021
+		summarizeBy: none
+		sourceColumn: PatientDirectCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerTypeSource
+		dataType: string
+		lineageTag: c1000001-0000-0000-0000-000000000022
+		summarizeBy: none
+		sourceColumn: CustomerTypeSource
+
+		annotation SummarizationSetBy = Automatic
+
+	column PricingType
+		dataType: string
+		lineageTag: c1000001-0000-0000-0000-000000000023
+		summarizeBy: none
+		sourceColumn: PricingType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cohort
+		dataType: string
+		lineageTag: c1000001-0000-0000-0000-000000000024
+		summarizeBy: none
+		sourceColumn: Cohort
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: string
+		lineageTag: fa7ec265-706e-41c7-b854-6204fc346994
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderNumber
+		dataType: string
+		lineageTag: 50b1df87-23d7-4bf2-a42e-2a187fe072a6
+		summarizeBy: none
+		sourceColumn: OrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedAt
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b49eb5e5-5458-4248-99a4-5b9622872a82
+		summarizeBy: none
+		sourceColumn: CreatedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 3f670a13-9a23-470b-a116-16b0151c50ce
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: b2069ed9-986b-4c35-84f0-7173139e2bd4
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Province
+		dataType: string
+		lineageTag: 48ac6d77-7078-49c7-89c0-586f554a10b4
+		summarizeBy: none
+		sourceColumn: Province
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProvinceCode
+		dataType: string
+		lineageTag: b8a261ad-a011-436d-b306-7f4ed30b276b
+		summarizeBy: none
+		sourceColumn: ProvinceCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZipCode
+		dataType: string
+		lineageTag: 04fbb3b4-fbba-4133-a0d0-30b42d301eb5
+		summarizeBy: none
+		sourceColumn: ZipCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column RefundDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0b080d1f-9d77-481f-9816-2b83c48c3a74
+		summarizeBy: none
+		sourceColumn: RefundDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column NetSalesAfterGiftCard
+		dataType: double
+		lineageTag: 452d3b85-20a8-4cf7-9e23-739937cc63aa
+		summarizeBy: sum
+		sourceColumn: NetSalesAfterGiftCard
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Channel
+		dataType: string
+		lineageTag: e2ae74ef-9a2c-4619-bbca-03f7eb97dcee
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerFirstOrder
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4a817c62-9ac5-43c0-b6e9-4109c52fc8cf
+		summarizeBy: none
+		sourceColumn: CustomerFirstOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstOrder
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 56db2650-0270-4289-bdba-1275b41bac2a
+		summarizeBy: none
+		sourceColumn: FirstOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderSequence
+		dataType: int64
+		formatString: 0
+		lineageTag: cf9c82ea-7a1f-41e3-a4ad-f52d0431302b
+		summarizeBy: sum
+		sourceColumn: OrderSequence
+
+		annotation SummarizationSetBy = Automatic
+
+	column PDC_Seq
+		dataType: int64
+		formatString: 0
+		lineageTag: 5dccd242-0a18-457e-a2ca-ee37f40df365
+		summarizeBy: sum
+		sourceColumn: PDC_Seq
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_since_last_customer_order
+		dataType: int64
+		formatString: 0
+		lineageTag: b59c202d-2f8f-4b0d-b81d-30accdfb7548
+		summarizeBy: sum
+		sourceColumn: days_since_last_customer_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_since_last_pdc_order
+		dataType: int64
+		formatString: 0
+		lineageTag: d5d3d097-e091-4641-b48b-c96ac334bf43
+		summarizeBy: sum
+		sourceColumn: days_since_last_pdc_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_days_between_customer_orders
+		dataType: double
+		lineageTag: 34971edb-3e5e-4074-9885-c3b127900cce
+		summarizeBy: sum
+		sourceColumn: avg_days_between_customer_orders
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_days_between_pdc_orders
+		dataType: double
+		lineageTag: c73257a6-458c-4dda-b7dd-ccc0943d2fa7
+		summarizeBy: sum
+		sourceColumn: avg_days_between_pdc_orders
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Orders_New = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("n5b2xziiw3lufm22ybkiodi4ne-agdr42h2qq2ezpv4kpi2dym26y.datawarehouse.fabric.microsoft.com"),
+				    lh_core_gold = Source{[Name="lh_core_gold"]}[Data],
+				    dbo_orders = lh_core_gold{[Schema="dbo",Item="orders"]}[Data]
+				in
+				    dbo_orders
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

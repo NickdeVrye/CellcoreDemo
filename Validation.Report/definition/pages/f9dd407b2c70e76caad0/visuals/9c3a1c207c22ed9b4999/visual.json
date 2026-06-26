@@ -1,0 +1,156 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "9c3a1c207c22ed9b4999",
+  "position": {
+    "x": 43.298969072164951,
+    "y": 40.206185567010309,
+    "z": 0,
+    "height": 565.360824742268,
+    "width": 596.90721649484533
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DateTable"
+                    }
+                  },
+                  "Property": "Month_Year"
+                }
+              },
+              "queryRef": "DateTable.Month_Year",
+              "nativeQueryRef": "Month_Year"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "GrossSales (Legacy)"
+                }
+              },
+              "queryRef": "_Measures.GrossSales (Legacy)",
+              "nativeQueryRef": "GrossSales (Legacy)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "GrossSales (New)"
+                }
+              },
+              "queryRef": "_Measures.GrossSales (New)",
+              "nativeQueryRef": "GrossSales (New)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "GrossSales Variance %"
+                }
+              },
+              "queryRef": "_Measures.GrossSales Variance %",
+              "nativeQueryRef": "GrossSales Variance %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DateTable"
+                  }
+                },
+                "Property": "Month_Year"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fd759ce07a3dd4dc3b63",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DateTable"
+              }
+            },
+            "Property": "Month_Year"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4c942d4bcb3567e0400e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "GrossSales (Legacy)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "50115432a180384bb32d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "GrossSales (New)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ac2266a3b9847004817d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "GrossSales Variance %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

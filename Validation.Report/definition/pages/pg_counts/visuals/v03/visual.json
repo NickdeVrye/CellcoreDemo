@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "cnt_r_D",
+  "position": {
+    "x": 640,
+    "y": 30,
+    "z": 2000,
+    "height": 110,
+    "width": 280,
+    "tabOrder": 300
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Row Count Diff"
+                }
+              },
+              "queryRef": "Row Count Diff"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

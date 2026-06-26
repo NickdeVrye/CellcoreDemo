@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/variables/1.0.0/schema.json",
+  "variables": [
+    {
+      "name": "WorkspaceID",
+      "note": "",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "WH_CON_STR",
+      "note": "",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "WH_ID",
+      "note": "",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "LH_CON_ID",
+      "note": "",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "LH_ID",
+      "note": "",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "WH_CON_ID",
+      "note": "",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "Salesforce_CON_ID",
+      "note": "",
+      "type": "String",
+      "value": ""
+    }
+  ]
+}

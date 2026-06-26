@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "mth_n_L",
+  "position": {
+    "x": 20,
+    "y": 310,
+    "z": 8000,
+    "height": 110,
+    "width": 280,
+    "tabOrder": 900
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "NetSales (Legacy)"
+                }
+              },
+              "queryRef": "NetSales (Legacy)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

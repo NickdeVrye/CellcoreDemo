@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "cnt_o_D",
+  "position": {
+    "x": 640,
+    "y": 170,
+    "z": 6000,
+    "height": 110,
+    "width": 280,
+    "tabOrder": 700
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Distinct Orders Diff"
+                }
+              },
+              "queryRef": "Distinct Orders Diff"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

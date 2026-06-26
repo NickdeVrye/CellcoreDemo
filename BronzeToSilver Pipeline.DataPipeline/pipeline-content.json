@@ -1,0 +1,372 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "DataWarehouseSource",
+            "sqlReaderQuery": "WITH RankedSuccesses AS (\n    SELECT \n        ID_Run, \n        ETL_RunTime,\n        ROW_NUMBER() OVER (PARTITION BY ID_Run ORDER BY Start_Time DESC) AS rn\n    FROM ETL_AuditLog\n    WHERE Status = 'Success'                                        -- FILTER 1: Successful runs only\n),\nCurrentTime AS (\n    SELECT \n        GETUTCDATE()                                                AS CurrentUTC,\n        DATEADD(HOUR, 2, GETUTCDATE())                             AS CurrentSAST,\n        CONVERT(TIME,  DATEADD(HOUR, 2, GETUTCDATE()))             AS CurrentTime_SAST,\n        CONVERT(DATE,  DATEADD(HOUR, 2, GETUTCDATE()))             AS CurrentDate_SAST,\n        LEFT(DATENAME(WEEKDAY, DATEADD(HOUR, 2, GETUTCDATE())), 3) AS CurrentDayName_SAST\n)\nSELECT \n    mt.*, \n    ct.CurrentUTC,\n    ct.CurrentSAST,\n    ct.CurrentTime_SAST,\n    ct.CurrentDate_SAST,\n    ct.CurrentDayName_SAST,\n    ISNULL(rs.ETL_RunTime, '2000-01-01')                                            AS ETL_RunTime,\n    DATEDIFF(MINUTE, ISNULL(rs.ETL_RunTime, '2000-01-01'), ct.CurrentUTC)          AS MinSinceETL,\n    CASE \n        WHEN rs.ETL_RunTime IS NULL THEN 1\n        WHEN DATEDIFF(MINUTE, rs.ETL_RunTime, ct.CurrentUTC) > (mt.Frequency - 10) THEN 1\n        ELSE 0\n    END AS IsOverdue\nFROM Meta_Table mt\nCROSS JOIN CurrentTime ct\nLEFT JOIN RankedSuccesses rs\n    ON mt.Run_ID= rs.ID_Run AND rs.rn = 1\nWHERE\n    mt.Source = 'BronzeLakeHouse'                                           -- FILTER 0: Source filter\n    AND mt.Active = 1                                               -- FILTER 2: Active rows only\n    AND (\n          rs.ETL_RunTime IS NULL                                    -- FILTER 3: Never run before\n          OR CONVERT(DATE, DATEADD(HOUR, 2, rs.ETL_RunTime)) < ct.CurrentDate_SAST  -- Previous day → force run\n          OR DATEDIFF(MINUTE, rs.ETL_RunTime, ct.CurrentUTC) > (mt.Frequency - 10)\n    )\n    AND (\n          mt.RunDay = 'All'                                         -- FILTER 4: RunDay check\n          OR mt.RunDay = ct.CurrentDayName_SAST\n    )\n    AND ct.CurrentSAST >= DATEADD(                                  -- FILTER 5: StartTime check\n          MINUTE, \n          CAST(RIGHT(mt.StartTime, 2) AS INT),\n          DATEADD(\n              HOUR, \n              CAST(LEFT(mt.StartTime, 2) AS INT),\n              CONVERT(DATETIME, ct.CurrentDate_SAST)\n          )\n    )\n    AND ct.CurrentSAST < DATEADD(                                   -- FILTER 6: EndTime check\n          MINUTE, \n          CAST(RIGHT(mt.EndTime, 2) AS INT),\n          DATEADD(\n              HOUR, \n              CAST(LEFT(mt.EndTime, 2) AS INT),\n              CONVERT(DATETIME, ct.CurrentDate_SAST)\n          )\n    );",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00"
+          },
+          "datasetSettings": {
+            "type": "DataWarehouseTable",
+            "schema": [],
+            "connectionSettings": {
+              "name": "fed909a0_d810_41ea_9c69_3cfa7ccd8f20",
+              "properties": {
+                "type": "DataWarehouse",
+                "typeProperties": {
+                  "artifactId": "@pipeline().libraryVariables.Pipeline_Variables_WH_ID",
+                  "endpoint": "@pipeline().libraryVariables.Pipeline_Variables_WH_CON_STR",
+                  "workspaceId": "@pipeline().libraryVariables.Pipeline_Variables_WorkspaceID"
+                },
+                "externalReferences": {
+                  "connection": "@pipeline().libraryVariables.Pipeline_Variables_WH_CON_ID"
+                },
+                "annotations": []
+              }
+            },
+            "annotations": []
+          },
+          "firstRowOnly": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Ingest Active Tables",
+        "dependsOn": []
+      },
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "batchCount": 5,
+          "items": {
+            "value": "@activity('Ingest Active Tables').output.value",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "SetVariable",
+              "typeProperties": {
+                "variableName": "ETL_RunTime",
+                "value": {
+                  "value": "@formatDateTime(utcNow(), 'yyyy-MM-dd HH:mm:ss')",
+                  "type": "Expression"
+                }
+              },
+              "policy": {
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Start_time",
+              "dependsOn": []
+            },
+            {
+              "type": "TridentNotebook",
+              "typeProperties": {
+                "notebookId": "25e2f330-4cf0-9e0e-4365-cb1a51d75b47",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "Target_LakeHouse": {
+                    "value": {
+                      "value": "@item().Target_LakeHouse",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "Target_LakeHouse_Table": {
+                    "value": {
+                      "value": "@item().Target_LakeHouse_Table",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "Target_LakeHouse_Schema": {
+                    "value": {
+                      "value": "@item().Target_LakeHouse_Schema",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "Source_LakeHouse_Table": {
+                    "value": {
+                      "value": "@item().Source_LakeHouse_Table",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "Source_LakeHouse_Schema": {
+                    "value": {
+                      "value": "@item().Source_LakeHouse_Schema",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "CopyAction": {
+                    "value": {
+                      "value": "@item().CopyAction",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "PrimaryKey": {
+                    "value": {
+                      "value": "@item().PrimaryKey",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "Source_LakeHouse": {
+                    "value": {
+                      "value": "@item().Source_LakeHouse",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  }
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Bronze to Silver",
+              "dependsOn": [
+                {
+                  "activity": "Start_time",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Script",
+              "typeProperties": {
+                "scripts": [
+                  {
+                    "text": {
+                      "value": "INSERT INTO [dbo].[ETL_AuditLog] (\n    ETL_RunTime,\n    PipelineRun,\n    ID_Run,\n    Transformed_Filename,\n    Source,\n    Source_Table,\n    Target_Table,\n    LogMessage,\n    Status,\n    Start_Time,\n    End_Time,\n    Record_Count,\n    Duration,\n    Deduped_Rows\n)\nVALUES (\n    CAST('@{variables('ETL_RunTime')}' AS DATETIME2),\n    '@{pipeline().Pipeline}',\n    @{item().Run_ID},\n    '@{item().Target_LakeHouse_Table}',\n    '@{item().Source}',\n    '@{item().Source_LakeHouse_Table}',\n    '@{item().Target_LakeHouse_Table}',\n    'Copied @{if(equals(activity('Bronze to Silver').output.result.exitValue, null), 0, json(activity('Bronze to Silver').output.result.exitValue).Record_Count)} rows from @{item().Source_LakeHouse_Table} to @{item().Target_LakeHouse_Table}',\n    'Success',\n    CAST('@{variables('ETL_RunTime')}' AS DATETIME2),\n    CAST('@{utcNow()}' AS DATETIME2),\n    @{if(\n        equals(activity('Bronze to Silver').output.result.exitValue, null),\n        0,\n        json(activity('Bronze to Silver').output.result.exitValue).Record_Count\n    )},\n    DATEDIFF(\n        SECOND,\n        TRY_CAST('@{variables('ETL_RunTime')}' AS DATETIME2),\n        CAST('@{utcNow()}' AS DATETIME2)\n    ),\n    @{if(\n        equals(activity('Bronze to Silver').output.result.exitValue, null),\n        0,\n        json(activity('Bronze to Silver').output.result.exitValue).Deduped_Rows\n    )}\n);",
+                      "type": "Expression"
+                    },
+                    "type": "Query"
+                  }
+                ],
+                "scriptBlockExecutionTimeout": "02:00:00"
+              },
+              "connectionSettings": {
+                "name": "2fd01731_d808_457d_b6dd_bc5c1385fccf",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "artifactId": "@pipeline().libraryVariables.Pipeline_Variables_WH_ID",
+                    "endpoint": "@pipeline().libraryVariables.Pipeline_Variables_WH_CON_STR",
+                    "workspaceId": "@pipeline().libraryVariables.Pipeline_Variables_WorkspaceID"
+                  },
+                  "externalReferences": {
+                    "connection": "@pipeline().libraryVariables.Pipeline_Variables_WH_CON_ID"
+                  },
+                  "annotations": []
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Success Log",
+              "dependsOn": [
+                {
+                  "activity": "Bronze to Silver",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Script",
+              "typeProperties": {
+                "scripts": [
+                  {
+                    "text": {
+                      "value": "INSERT INTO [dbo].[ETL_AuditLog] (\n    ID_Run,\n    ETL_RunTime,\n    PipelineRun,\n    Transformed_Filename,\n    Source,\n    LogMessage,\n    Status,\n    Start_Time,\n    End_Time,\n    Record_Count,\n    Duration,\n    Source_Table,\n    Target_Table\n)\nVALUES (\n    @{item().Run_ID},\n    CAST('@{variables('ETL_RunTime')}' AS DATETIME2),\n    '@{pipeline().Pipeline}',\n    '@{item().Target_LakeHouse_Table}',\n    '@{item().Source}',\n    'Failed: @{replace(coalesce(activity('Bronze to Silver').error.message, 'Unknown error'), '''', '''''')}',\n    'Failed',\n    CAST('@{variables('ETL_RunTime')}' AS DATETIME2),\n    CAST('@{utcNow()}' AS DATETIME2),\n    0,\n    DATEDIFF(\n        SECOND,\n        TRY_CAST('@{variables('ETL_RunTime')}' AS DATETIME2),\n        CAST('@{utcNow()}' AS DATETIME2)\n    ),\n    '@{item().Source_LakeHouse_Table}',\n    '@{item().Target_LakeHouse_Table}'\n);",
+                      "type": "Expression"
+                    },
+                    "type": "Query"
+                  }
+                ],
+                "scriptBlockExecutionTimeout": "02:00:00"
+              },
+              "connectionSettings": {
+                "name": "041e0de2_0836_4ce7_938f_7dbb5d81238c",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "artifactId": "@pipeline().libraryVariables.Pipeline_Variables_WH_ID",
+                    "endpoint": "@pipeline().libraryVariables.Pipeline_Variables_WH_CON_STR",
+                    "workspaceId": "@pipeline().libraryVariables.Pipeline_Variables_WorkspaceID"
+                  },
+                  "externalReferences": {
+                    "connection": "@pipeline().libraryVariables.Pipeline_Variables_WH_CON_ID"
+                  },
+                  "annotations": []
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Failure Log",
+              "dependsOn": [
+                {
+                  "activity": "Bronze to Silver",
+                  "dependencyConditions": [
+                    "Failed"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Script",
+              "typeProperties": {
+                "scripts": [
+                  {
+                    "text": {
+                      "value": "INSERT INTO [dbo].[ETL_AuditLog] (\n    ETL_RunTime,\n    PipelineRun,\n    ID_Run,\n    Transformed_Filename,\n    Source,\n    LogMessage,\n    Status,\n    Start_Time,\n    End_Time,\n    Record_Count,\n    Duration,\n    Source_Table,\n    Target_Table\n)\nVALUES (\n    CAST('@{variables('ETL_RunTime')}' AS DATETIME2),\n    '@{pipeline().Pipeline}',\n    @{item().Run_ID},\n    '@{item().Target_LakeHouse_Table}',\n    '@{item().Source}',\n    'Failed: @{replace(coalesce(activity('Bronze to Silver').error.message, 'Unknown error'), '''', '''''')}',\n    'Failed',\n    CAST('@{variables('ETL_RunTime')}' AS DATETIME2),\n    CAST('@{utcNow()}' AS DATETIME2),\n    0,\n    DATEDIFF(\n        SECOND,\n        TRY_CAST('@{variables('ETL_RunTime')}' AS DATETIME2),\n        CAST('@{utcNow()}' AS DATETIME2)\n    ),\n    '@{item().Source_LakeHouse_Table}',\n    '@{item().Target_LakeHouse_Table}'\n);",
+                      "type": "Expression"
+                    },
+                    "type": "Query"
+                  }
+                ],
+                "scriptBlockExecutionTimeout": "02:00:00"
+              },
+              "connectionSettings": {
+                "name": "041e0de2_0836_4ce7_938f_7dbb5d81238c",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "artifactId": "@pipeline().libraryVariables.Pipeline_Variables_WH_ID",
+                    "endpoint": "@pipeline().libraryVariables.Pipeline_Variables_WH_CON_STR",
+                    "workspaceId": "@pipeline().libraryVariables.Pipeline_Variables_WorkspaceID"
+                  },
+                  "externalReferences": {
+                    "connection": "@pipeline().libraryVariables.Pipeline_Variables_WH_CON_ID"
+                  },
+                  "annotations": []
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Fail - Success Log",
+              "dependsOn": [
+                {
+                  "activity": "Success Log",
+                  "dependencyConditions": [
+                    "Failed"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "name": "ForEach1",
+        "dependsOn": [
+          {
+            "activity": "Ingest Active Tables",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "libraryVariables": {
+      "Pipeline_Variables_WorkspaceID": {
+        "type": "String",
+        "variableName": "WorkspaceID",
+        "libraryName": "Pipeline_Variables"
+      },
+      "Pipeline_Variables_WH_CON_ID": {
+        "type": "String",
+        "variableName": "WH_CON_ID",
+        "libraryName": "Pipeline_Variables"
+      },
+      "Pipeline_Variables_WH_CON_STR": {
+        "type": "String",
+        "variableName": "WH_CON_STR",
+        "libraryName": "Pipeline_Variables"
+      },
+      "Pipeline_Variables_WH_ID": {
+        "type": "String",
+        "variableName": "WH_ID",
+        "libraryName": "Pipeline_Variables"
+      }
+    },
+    "variables": {
+      "ETL_RunTime": {
+        "type": "String"
+      },
+      "PipelineRun": {
+        "type": "String"
+      },
+      "ID_Run": {
+        "type": "String"
+      },
+      "Target_LakeHouse_Table": {
+        "type": "String"
+      },
+      "Target_LakeHouse_Schema": {
+        "type": "String"
+      },
+      "LogMessage": {
+        "type": "String"
+      },
+      "Status": {
+        "type": "String"
+      },
+      "End_Time": {
+        "type": "String"
+      },
+      "Record_Count": {
+        "type": "String"
+      },
+      "Duration": {
+        "type": "String"
+      },
+      "RowCount": {
+        "type": "String"
+      },
+      "ErrorLog": {
+        "type": "String"
+      },
+      "Source": {
+        "type": "String"
+      },
+      "Target_LakeHouse": {
+        "type": "String"
+      },
+      "PrimaryKey": {
+        "type": "String"
+      }
+    }
+  }
+}

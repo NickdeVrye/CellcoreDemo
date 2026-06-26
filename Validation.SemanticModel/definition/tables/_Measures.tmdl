@@ -1,0 +1,539 @@
+table _Measures
+	lineageTag: c3000001-0000-0000-0000-000000000001
+
+	measure '_Date From' = DATE(2024,1,1)
+		formatString: Short Date
+		lineageTag: c3000001-0000-0000-0000-000000000002
+
+	measure '_Date To' = DATE(2025,12,31)
+		formatString: Short Date
+		lineageTag: c3000001-0000-0000-0000-000000000003
+
+	measure _Threshold = 0.05
+		formatString: 0.00%
+		lineageTag: c3000001-0000-0000-0000-000000000004
+
+	measure '_Status Label' = IF(ABS([NetSales Variance %]) <= [_Threshold], "✓ Pass", "✗ Fail")
+		lineageTag: c3000001-0000-0000-0000-000000000005
+
+	measure 'Row Count (Legacy)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    COUNTROWS(Orders_Legacy),
+			    Orders_Legacy[DateOnly] >= DateFrom,
+			    Orders_Legacy[DateOnly] <= DateTo
+			)
+		formatString: #,##0
+		lineageTag: c3000001-0000-0000-0000-000000000010
+
+	measure 'Row Count (New)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    COUNTROWS(Orders_New),
+			    Orders_New[DateOnly] >= DateFrom,
+			    Orders_New[DateOnly] <= DateTo
+			)
+		formatString: #,##0
+		lineageTag: c3000001-0000-0000-0000-000000000011
+
+	measure 'Row Count Diff' = [Row Count (New)] - [Row Count (Legacy)]
+		formatString: #,##0
+		lineageTag: c3000001-0000-0000-0000-000000000012
+
+	measure 'Row Count Variance %' = DIVIDE([Row Count Diff], [Row Count (Legacy)], 0)
+		formatString: 0.00%
+		lineageTag: c3000001-0000-0000-0000-000000000013
+
+	measure 'Row Count Status' = IF(ABS([Row Count Variance %]) <= [_Threshold], "✓ Pass", "✗ Fail")
+		lineageTag: c3000001-0000-0000-0000-000000000014
+
+	measure 'Distinct Orders (Legacy)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    DISTINCTCOUNT(Orders_Legacy[OrderId]),
+			    Orders_Legacy[DateOnly] >= DateFrom,
+			    Orders_Legacy[DateOnly] <= DateTo
+			)
+		formatString: #,##0
+		lineageTag: c3000001-0000-0000-0000-000000000020
+
+	measure 'Distinct Orders (New)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    DISTINCTCOUNT(Orders_New[OrderId]),
+			    Orders_New[DateOnly] >= DateFrom,
+			    Orders_New[DateOnly] <= DateTo
+			)
+		formatString: #,##0
+		lineageTag: c3000001-0000-0000-0000-000000000021
+
+	measure 'Distinct Orders Diff' = [Distinct Orders (New)] - [Distinct Orders (Legacy)]
+		formatString: #,##0
+		lineageTag: c3000001-0000-0000-0000-000000000022
+
+	measure 'Distinct Orders Variance %' = DIVIDE([Distinct Orders Diff], [Distinct Orders (Legacy)], 0)
+		formatString: 0.00%
+		lineageTag: c3000001-0000-0000-0000-000000000023
+
+	measure 'Distinct Orders Status' = IF(ABS([Distinct Orders Variance %]) <= [_Threshold], "✓ Pass", "✗ Fail")
+		lineageTag: c3000001-0000-0000-0000-000000000024
+
+	measure 'Distinct Customers (Legacy)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    DISTINCTCOUNT(Orders_Legacy[CustomerId]),
+			    Orders_Legacy[DateOnly] >= DateFrom,
+			    Orders_Legacy[DateOnly] <= DateTo
+			)
+		formatString: #,##0
+		lineageTag: c3000001-0000-0000-0000-000000000030
+
+	measure 'Distinct Customers (New)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    DISTINCTCOUNT(Orders_New[CustomerId]),
+			    Orders_New[DateOnly] >= DateFrom,
+			    Orders_New[DateOnly] <= DateTo
+			)
+		formatString: #,##0
+		lineageTag: c3000001-0000-0000-0000-000000000031
+
+	measure 'Distinct Customers Diff' = [Distinct Customers (New)] - [Distinct Customers (Legacy)]
+		formatString: #,##0
+		lineageTag: c3000001-0000-0000-0000-000000000032
+
+	measure 'Distinct Customers Variance %' = DIVIDE([Distinct Customers Diff], [Distinct Customers (Legacy)], 0)
+		formatString: 0.00%
+		lineageTag: c3000001-0000-0000-0000-000000000033
+
+	measure 'Distinct Customers Status' = IF(ABS([Distinct Customers Variance %]) <= [_Threshold], "✓ Pass", "✗ Fail")
+		lineageTag: c3000001-0000-0000-0000-000000000034
+
+	measure 'GrossSales (Legacy)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_Legacy[GrossSales]),
+			    Orders_Legacy[DateOnly] >= DateFrom,
+			    Orders_Legacy[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000040
+
+	measure 'GrossSales (New)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_New[GrossSales]),
+			    Orders_New[DateOnly] >= DateFrom,
+			    Orders_New[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000041
+
+	measure 'GrossSales Diff' = [GrossSales (New)] - [GrossSales (Legacy)]
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000042
+
+	measure 'GrossSales Variance %' = DIVIDE([GrossSales Diff], [GrossSales (Legacy)], 0)
+		formatString: 0.00%
+		lineageTag: c3000001-0000-0000-0000-000000000043
+
+	measure 'GrossSales Status' = IF(ABS([GrossSales Variance %]) <= [_Threshold], "✓ Pass", "✗ Fail")
+		lineageTag: c3000001-0000-0000-0000-000000000044
+
+	measure 'NetSales (Legacy)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_Legacy[NetSales]),
+			    Orders_Legacy[DateOnly] >= DateFrom,
+			    Orders_Legacy[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000050
+
+	measure 'NetSales (New)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_New[NetSales]),
+			    Orders_New[DateOnly] >= DateFrom,
+			    Orders_New[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000051
+
+	measure 'NetSales Diff' = [NetSales (New)] - [NetSales (Legacy)]
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000052
+
+	measure 'NetSales Variance %' = DIVIDE([NetSales Diff], [NetSales (Legacy)], 0)
+		formatString: 0.00%
+		lineageTag: c3000001-0000-0000-0000-000000000053
+
+	measure 'NetSales Status' = IF(ABS([NetSales Variance %]) <= [_Threshold], "✓ Pass", "✗ Fail")
+		lineageTag: c3000001-0000-0000-0000-000000000054
+
+	measure 'TotalDiscount (Legacy)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_Legacy[TotalDiscount]),
+			    Orders_Legacy[DateOnly] >= DateFrom,
+			    Orders_Legacy[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000060
+
+	measure 'TotalDiscount (New)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_New[TotalDiscount]),
+			    Orders_New[DateOnly] >= DateFrom,
+			    Orders_New[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000061
+
+	measure 'TotalDiscount Diff' = [TotalDiscount (New)] - [TotalDiscount (Legacy)]
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000062
+
+	measure 'TotalDiscount Variance %' = DIVIDE([TotalDiscount Diff], [TotalDiscount (Legacy)], 0)
+		formatString: 0.00%
+		lineageTag: c3000001-0000-0000-0000-000000000063
+
+	measure 'TotalDiscount Status' = IF(ABS([TotalDiscount Variance %]) <= [_Threshold], "✓ Pass", "✗ Fail")
+		lineageTag: c3000001-0000-0000-0000-000000000064
+
+	measure 'TotalItemDiscount (Legacy)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_Legacy[TotalItemDiscount]),
+			    Orders_Legacy[DateOnly] >= DateFrom,
+			    Orders_Legacy[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000070
+
+	measure 'TotalItemDiscount (New)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_New[TotalItemDiscount]),
+			    Orders_New[DateOnly] >= DateFrom,
+			    Orders_New[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000071
+
+	measure 'TotalItemDiscount Diff' = [TotalItemDiscount (New)] - [TotalItemDiscount (Legacy)]
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000072
+
+	measure 'TotalItemDiscount Variance %' = DIVIDE([TotalItemDiscount Diff], [TotalItemDiscount (Legacy)], 0)
+		formatString: 0.00%
+		lineageTag: c3000001-0000-0000-0000-000000000073
+
+	measure 'TotalItemDiscount Status' = IF(ABS([TotalItemDiscount Variance %]) <= [_Threshold], "✓ Pass", "✗ Fail")
+		lineageTag: c3000001-0000-0000-0000-000000000074
+
+	measure 'CartDiscount (Legacy)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_Legacy[CartDiscount]),
+			    Orders_Legacy[DateOnly] >= DateFrom,
+			    Orders_Legacy[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000080
+
+	measure 'CartDiscount (New)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_New[CartDiscount]),
+			    Orders_New[DateOnly] >= DateFrom,
+			    Orders_New[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000081
+
+	measure 'CartDiscount Diff' = [CartDiscount (New)] - [CartDiscount (Legacy)]
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000082
+
+	measure 'CartDiscount Variance %' = DIVIDE([CartDiscount Diff], [CartDiscount (Legacy)], 0)
+		formatString: 0.00%
+		lineageTag: c3000001-0000-0000-0000-000000000083
+
+	measure 'CartDiscount Status' = IF(ABS([CartDiscount Variance %]) <= [_Threshold], "✓ Pass", "✗ Fail")
+		lineageTag: c3000001-0000-0000-0000-000000000084
+
+	measure 'ShippingDiscount (Legacy)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_Legacy[ShippingDiscount]),
+			    Orders_Legacy[DateOnly] >= DateFrom,
+			    Orders_Legacy[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000090
+
+	measure 'ShippingDiscount (New)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_New[ShippingDiscount]),
+			    Orders_New[DateOnly] >= DateFrom,
+			    Orders_New[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000091
+
+	measure 'ShippingDiscount Diff' = [ShippingDiscount (New)] - [ShippingDiscount (Legacy)]
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000092
+
+	measure 'ShippingDiscount Variance %' = DIVIDE([ShippingDiscount Diff], [ShippingDiscount (Legacy)], 0)
+		formatString: 0.00%
+		lineageTag: c3000001-0000-0000-0000-000000000093
+
+	measure 'ShippingDiscount Status' = IF(ABS([ShippingDiscount Variance %]) <= [_Threshold], "✓ Pass", "✗ Fail")
+		lineageTag: c3000001-0000-0000-0000-000000000094
+
+	measure 'RefundAmount (Legacy)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_Legacy[RefundAmount]),
+			    Orders_Legacy[DateOnly] >= DateFrom,
+			    Orders_Legacy[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000100
+
+	measure 'RefundAmount (New)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_New[RefundAmount]),
+			    Orders_New[DateOnly] >= DateFrom,
+			    Orders_New[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000101
+
+	measure 'RefundAmount Diff' = [RefundAmount (New)] - [RefundAmount (Legacy)]
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000102
+
+	measure 'RefundAmount Variance %' = DIVIDE([RefundAmount Diff], [RefundAmount (Legacy)], 0)
+		formatString: 0.00%
+		lineageTag: c3000001-0000-0000-0000-000000000103
+
+	measure 'RefundAmount Status' = IF(ABS([RefundAmount Variance %]) <= [_Threshold], "✓ Pass", "✗ Fail")
+		lineageTag: c3000001-0000-0000-0000-000000000104
+
+	measure 'Tax (Legacy)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_Legacy[Tax]),
+			    Orders_Legacy[DateOnly] >= DateFrom,
+			    Orders_Legacy[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000110
+
+	measure 'Tax (New)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_New[Tax]),
+			    Orders_New[DateOnly] >= DateFrom,
+			    Orders_New[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000111
+
+	measure 'Tax Diff' = [Tax (New)] - [Tax (Legacy)]
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000112
+
+	measure 'Tax Variance %' = DIVIDE([Tax Diff], [Tax (Legacy)], 0)
+		formatString: 0.00%
+		lineageTag: c3000001-0000-0000-0000-000000000113
+
+	measure 'Tax Status' = IF(ABS([Tax Variance %]) <= [_Threshold], "✓ Pass", "✗ Fail")
+		lineageTag: c3000001-0000-0000-0000-000000000114
+
+	measure 'ShippingPrice (Legacy)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_Legacy[ShippingPrice]),
+			    Orders_Legacy[DateOnly] >= DateFrom,
+			    Orders_Legacy[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000120
+
+	measure 'ShippingPrice (New)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_New[ShippingPrice]),
+			    Orders_New[DateOnly] >= DateFrom,
+			    Orders_New[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000121
+
+	measure 'ShippingPrice Diff' = [ShippingPrice (New)] - [ShippingPrice (Legacy)]
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000122
+
+	measure 'ShippingPrice Variance %' = DIVIDE([ShippingPrice Diff], [ShippingPrice (Legacy)], 0)
+		formatString: 0.00%
+		lineageTag: c3000001-0000-0000-0000-000000000123
+
+	measure 'ShippingPrice Status' = IF(ABS([ShippingPrice Variance %]) <= [_Threshold], "✓ Pass", "✗ Fail")
+		lineageTag: c3000001-0000-0000-0000-000000000124
+
+	measure 'GiftCard (Legacy)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_Legacy[GiftCard]),
+			    Orders_Legacy[DateOnly] >= DateFrom,
+			    Orders_Legacy[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000130
+
+	measure 'GiftCard (New)' =
+			
+			VAR DateFrom = [_Date From]
+			VAR DateTo = [_Date To]
+			RETURN
+			CALCULATE(
+			    SUM(Orders_New[GiftCard]),
+			    Orders_New[DateOnly] >= DateFrom,
+			    Orders_New[DateOnly] <= DateTo
+			)
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000131
+
+	measure 'GiftCard Diff' = [GiftCard (New)] - [GiftCard (Legacy)]
+		formatString: #,##0.00
+		lineageTag: c3000001-0000-0000-0000-000000000132
+
+	measure 'GiftCard Variance %' = DIVIDE([GiftCard Diff], [GiftCard (Legacy)], 0)
+		formatString: 0.00%
+		lineageTag: c3000001-0000-0000-0000-000000000133
+
+	measure 'GiftCard Status' = IF(ABS([GiftCard Variance %]) <= [_Threshold], "✓ Pass", "✗ Fail")
+		lineageTag: c3000001-0000-0000-0000-000000000134
+
+	measure 'Overall Status' =
+			VAR AllPass =
+			    [Row Count Status]         = "✓ Pass" &&
+			    [GrossSales Status]         = "✓ Pass" &&
+			    [NetSales Status]           = "✓ Pass" &&
+			    [TotalDiscount Status]      = "✓ Pass" &&
+			    [TotalItemDiscount Status]  = "✓ Pass" &&
+			    [CartDiscount Status]       = "✓ Pass" &&
+			    [RefundAmount Status]       = "✓ Pass" &&
+			    [Tax Status]               = "✓ Pass" &&
+			    [ShippingPrice Status]      = "✓ Pass"
+			RETURN IF(AllPass, "✓ ALL PASS", "✗ REVIEW NEEDED")
+		lineageTag: c3000001-0000-0000-0000-000000000200
+
+	measure 'Metrics Passing Count' =
+			VAR PassCount =
+			    ( IF([Row Count Status]        = "✓ Pass", 1, 0) ) +
+			    ( IF([GrossSales Status]        = "✓ Pass", 1, 0) ) +
+			    ( IF([NetSales Status]          = "✓ Pass", 1, 0) ) +
+			    ( IF([TotalDiscount Status]     = "✓ Pass", 1, 0) ) +
+			    ( IF([TotalItemDiscount Status] = "✓ Pass", 1, 0) ) +
+			    ( IF([CartDiscount Status]      = "✓ Pass", 1, 0) ) +
+			    ( IF([RefundAmount Status]      = "✓ Pass", 1, 0) ) +
+			    ( IF([Tax Status]              = "✓ Pass", 1, 0) ) +
+			    ( IF([ShippingPrice Status]     = "✓ Pass", 1, 0) )
+			RETURN PassCount & " / 8 metrics within 5%"
+		lineageTag: c3000001-0000-0000-0000-000000000201
+
+	column _dummy
+		dataType: string
+		lineageTag: 53ad236d-17f9-4b0c-a14a-d3a6e7a64cb6
+		summarizeBy: none
+		sourceColumn: _dummy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source = let Source = #table(type table [_dummy = text], {{""}}) in Source
+

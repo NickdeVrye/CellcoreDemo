@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "mth_g_V",
+  "position": {
+    "x": 950,
+    "y": 170,
+    "z": 7000,
+    "height": 110,
+    "width": 280,
+    "tabOrder": 800
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "GrossSales Variance %"
+                }
+              },
+              "queryRef": "GrossSales Variance %"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

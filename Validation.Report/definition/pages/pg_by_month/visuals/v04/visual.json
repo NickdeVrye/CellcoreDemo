@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "mth_r_V",
+  "position": {
+    "x": 950,
+    "y": 30,
+    "z": 3000,
+    "height": 110,
+    "width": 280,
+    "tabOrder": 400
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Row Count Variance %"
+                }
+              },
+              "queryRef": "Row Count Variance %"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

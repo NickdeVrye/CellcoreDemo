@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "exec_overall",
+  "position": {
+    "x": 585.77319587628813,
+    "y": 85.360824742268051,
+    "z": 0,
+    "height": 80.412371134020617,
+    "width": 600,
+    "tabOrder": 100
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Overall Status"
+                }
+              },
+              "queryRef": "Overall Status"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

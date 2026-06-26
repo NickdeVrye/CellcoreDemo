@@ -1,0 +1,8 @@
+relationship 5b4132d9-8865-d938-45ae-dd6b5839489a
+	fromColumn: Orders_Legacy.DateOnly
+	toColumn: DateTable.Date
+
+relationship b540f462-becc-ab02-0df6-db1e30b69a6b
+	fromColumn: Orders_New.DateOnly
+	toColumn: DateTable.Date
+
